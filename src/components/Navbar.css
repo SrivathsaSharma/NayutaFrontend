@@ -1,0 +1,135 @@
+/* -------------------------------------
+   FULL WIDTH NAVBAR BACKGROUND
+-------------------------------------- */
+.site-header {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  left: 0;
+  right: 0;
+}
+
+
+.nav-full {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+
+/* -------------------------------------
+   CENTERED INNER NAV
+-------------------------------------- */
+.nav-container {
+  width: 100%;        /* FULL WIDTH */
+  margin: 0;          /* remove auto centering */
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+
+/* Branding */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #234;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: 0.18s;
+}
+
+.nav-links a:hover {
+  background: rgba(27,205,208,0.09);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Contact Button */
+.cta {
+  background: linear-gradient(90deg, #1bcdd0, #4fe8f7);
+  color: #083040;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* -------------------------------------
+   MOBILE
+-------------------------------------- */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  width: 22px;
+  height: 2px;
+  background: var(--primary);
+  display: block;
+  position: relative;
+  transition: 0.25s;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.hamburger::before { top: -7px; }
+.hamburger::after { top: 7px; }
+
+@media (max-width: 800px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    background: white;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(2,10,30,0.08);
+    flex-direction: column;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

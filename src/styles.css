@@ -1,0 +1,269 @@
+:root{
+  --primary:#0C3C78;
+  --accent1:#1BCDD0;
+  --accent2:#4FE8F7;
+  --bg:#F4F8FB;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+  background:var(--bg);
+  color:#083040;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* PAGE MAIN CONTENT */
+.main-content{
+  min-height:60vh;
+}
+
+/* -----------------------------------------
+   GLOBAL GENERIC CONTAINER
+------------------------------------------- */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* -----------------------------------------
+   NAVBAR (FULL WIDTH)
+------------------------------------------- */
+.site-header{
+  position:sticky;
+  top:0;
+  width:100%;             /* FIX: Full width navbar */
+  z-index:50;
+  backdrop-filter:blur(6px);
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+  border-bottom:1px solid rgba(10,30,60,0.04);
+}
+
+/* Inner navbar content width = 1100px */
+.nav-container{
+  max-width:100%;
+  margin:0 auto;
+  width:100%;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Branding */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+.brand-logo{
+  width:44px;
+  height:44px;
+  object-fit:contain;
+  border-radius:8px;
+}
+
+.brand-text{
+  font-weight:700;
+  color:#0C3C78;
+  font-size:18px;
+}
+
+/* Nav links */
+.nav-links{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#234;
+  padding:8px 10px;
+  border-radius:8px;
+  transition:all .18s;
+}
+
+.nav-links a:hover{
+  background:rgba(27,205,208,0.09);
+  color:#0C3C78;
+  transform:translateY(-2px);
+}
+
+/* Contact button */
+.cta{
+  background:linear-gradient(90deg,#1BCDD0,#4FE8F7);
+  color:#082b3a;
+  padding:8px 12px;
+  font-weight:600;
+}
+
+/* Mobile nav toggle */
+.nav-toggle{
+  display:none;
+  background:none;
+  border:0;
+}
+
+.hamburger, 
+.hamburger:before, 
+.hamburger:after{
+  display:block;
+  width:22px;
+  height:2px;
+  background:#0C3C78;
+  position:relative;
+  transition:all .25s;
+}
+
+.hamburger:before,
+.hamburger:after{
+  content:'';
+  position:absolute;
+  left:0;
+}
+
+.hamburger:before{ top:-7px; }
+.hamburger:after{ top:7px; }
+
+/* Mobile menu */
+@media(max-width:800px){
+  .nav-toggle{ display:block; }
+
+  .nav-links{
+    position:fixed;
+    right:12px;
+    top:66px;
+    background:linear-gradient(180deg,#ffffff,#f7feff);
+    box-shadow:0 8px 30px rgba(2,10,30,0.08);
+    flex-direction:column;
+    padding:12px;
+    border-radius:12px;
+    display:none;
+  }
+
+  .nav-links.open{ display:flex; }
+}
+
+/* -----------------------------------------
+   HERO SECTION
+------------------------------------------- */
+.hero-hero{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  padding:60px 20px;
+}
+
+.hero-left{ flex:1; }
+
+.hero-title{
+  font-size:34px;
+  line-height:1.05;
+  color:var(--primary);
+  margin:0 0 12px;
+}
+
+.hero-sub{
+  color:#345;
+  margin:0 0 18px;
+  max-width:640px;
+}
+
+.hero-cta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+/* -----------------------------------------
+   BUTTONS
+------------------------------------------- */
+.btn{
+  padding:10px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  display:inline-block;
+  font-weight:600;
+}
+
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#062a2f;
+}
+
+.btn-outline{
+  border:1px solid rgba(5,20,40,0.06);
+  background:#fff;
+  color:#123;
+}
+
+/* -----------------------------------------
+   GENERIC CARD GRID
+------------------------------------------- */
+.cards{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  margin-top:20px;
+}
+
+.card{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(2,10,30,0.06);
+  transition:transform .18s,box-shadow .18s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 30px rgba(2,10,30,0.08);
+}
+
+/* -----------------------------------------
+   SERVICES PAGE GRID
+------------------------------------------- */
+.services-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,1fr) !important;
+  gap:20px !important;
+}
+
+@media(max-width:900px){
+  .services-grid{
+    grid-template-columns:repeat(2,1fr) !important;
+  }
+}
+
+@media(max-width:600px){
+  .services-grid{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* -----------------------------------------
+   SECTIONS & HEADINGS
+------------------------------------------- */
+.section{
+  padding:20px 20px;
+}
+
+.section-title{
+  font-size:22px;
+  color:var(--primary);
+  margin:0 0 12px;
+}
+
+.muted{
+  color:#567;
+  font-size:14px;
+}
